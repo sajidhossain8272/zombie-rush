@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zombie Arena: Kill Rush</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- UI Overlays -->
+    <div id="ui-layer">
+      <!-- Lobby -->
+      <div id="lobby">
+        <h1 class="glitch" data-text="ZOMBIE ARENA">ZOMBIE ARENA</h1>
+        <h2>KILL RUSH</h2>
+        <div class="lobby-controls">
+          <button id="btn-play-now" class="btn play-now-btn">Play Now</button>
+          <div class="or-text">- OR -</div>
+          <button id="btn-create-room" class="btn">Create Room</button>
+          <div class="or-text">- OR -</div>
+          <div class="join-group">
+            <input type="text" id="input-room-code" placeholder="Enter Room Code" maxlength="4">
+            <button id="btn-join-room" class="btn">Join Room</button>
+          </div>
+          <div id="lobby-error" class="error-msg"></div>
+        </div>
+      </div>
+
+      <!-- Waiting Room -->
+      <div id="waiting-room" class="hidden">
+        <h2>Room: <span id="display-room-code" class="highlight"></span></h2>
+        
+        <div class="player-list-container">
+          <h3>Players (<span id="players-count">1</span>/4)</h3>
+          <ul id="player-list">
+            <!-- Player items injected here -->
+          </ul>
+        </div>
+        
+        <div class="lobby-actions">
+          <button id="btn-ready" class="btn">Ready Up</button>
+          <button id="btn-start-game" class="btn start-btn hidden" disabled>Start Game</button>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="crosshair">+</div>
+        <div class="stats">
+          <div class="health-bar-container">
+            <div id="health-bar" class="health-bar-fill"></div>
+            <span id="health-text">100 HP</span>
+          </div>
+          <div class="kills-container">
+            Kills: <span id="kills-count">0</span>
+          </div>
+          <div class="wave-container">
+            Wave: <span id="wave-count">1</span>
+          </div>
+        </div>
+        <div id="hit-marker" class="hit-marker hidden"></div>
+        <div id="damage-overlay" class="damage-overlay hidden"></div>
+      </div>
+
+      <!-- Game Over -->
+      <div id="game-over" class="hidden">
+        <h1>YOU DIED</h1>
+        <p>Final Kills: <span id="final-kills">0</span></p>
+        <p>Survived until Wave <span id="final-wave">1</span></p>
+        <button id="btn-return-lobby" class="btn">Return to Lobby</button>
+      </div>
+    </div>
+
+    <!-- WebGL Canvas will be injected here -->
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
