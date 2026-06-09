@@ -3,7 +3,10 @@ import { io } from 'socket.io-client';
 export class Network {
   constructor(game) {
     this.game = game;
-    this.socket = io('http://localhost:3000');
+    const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:3000';
+    this.socket = io(SERVER_URL, {
+      transports: ['websocket'],
+    });
     
     this.setupListeners();
   }
