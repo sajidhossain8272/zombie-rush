@@ -17,6 +17,8 @@ export class UI {
     
     this.healthBar = document.getElementById('health-bar');
     this.healthText = document.getElementById('health-text');
+    this.ammoCount = document.getElementById('ammo-count');
+    this.totalAmmoCount = document.getElementById('total-ammo-count');
     this.killsCount = document.getElementById('kills-count');
     this.waveCount = document.getElementById('wave-count');
     
@@ -153,5 +155,12 @@ export class UI {
     this.gameOver.classList.remove('hidden');
     this.finalKills.textContent = kills;
     this.finalWave.textContent = wave;
+  }
+
+  updateAmmo(ammo, totalAmmo) {
+    if (this.ammoCount && this.totalAmmoCount) {
+      this.ammoCount.textContent = ammo;
+      this.totalAmmoCount.textContent = totalAmmo === Infinity ? '∞' : totalAmmo;
+    }
   }
 }

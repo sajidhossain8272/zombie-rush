@@ -338,7 +338,7 @@ input:focus {
   text-shadow: 1px 1px 2px black;
 }
 
-.kills-container, .wave-container {
+.kills-container, .wave-container, .ammo-container {
   font-size: 1.5rem;
   font-weight: 700;
   color: white;
@@ -353,6 +353,14 @@ input:focus {
 
 #kills-count {
   color: var(--accent-secondary);
+}
+
+#ammo-count {
+  color: #00ffff;
+}
+
+#total-ammo-count {
+  color: var(--text-secondary);
 }
 
 /* Hit Marker */

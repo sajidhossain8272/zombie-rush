@@ -10,6 +10,7 @@ class Room {
     this.wave = 0;
     this.zombieIdCounter = 0;
     this.waveTimer = 0;
+    this.walls = [];
   }
 }
 

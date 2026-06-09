@@ -39,6 +39,7 @@ class GameLoop {
         const roomState = {
           state: room.state,
           wave: room.wave,
+          walls: room.walls,
           players: Array.from(room.players).map(id => {
             const p = PlayerManager.getPlayer(id);
             return p ? {

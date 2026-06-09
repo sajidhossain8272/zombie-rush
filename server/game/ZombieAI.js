@@ -12,6 +12,61 @@ class Zombie {
   }
 }
 
+function resolveZombieWallCollision(zombie, wall, r = 0.5) {
+  const dx = zombie.position.x - wall.x;
+  const dz = zombie.position.z - wall.z;
+  
+  // Rotate relative position to wall's local space
+  const cos = Math.cos(-wall.rotationY);
+  const sin = Math.sin(-wall.rotationY);
+  const localX = dx * cos - dz * sin;
+  const localZ = dx * sin + dz * cos;
+  
+  const halfW = wall.width / 2;
+  const halfD = wall.depth / 2;
+  
+  // Find closest point on local AABB
+  const closestX = Math.max(-halfW, Math.min(localX, halfW));
+  const closestZ = Math.max(-halfD, Math.min(localZ, halfD));
+  
+  const distX = localX - closestX;
+  const distZ = localZ - closestZ;
+  const distSq = distX * distX + distZ * distZ;
+  
+  if (distSq < r * r) {
+    const dist = Math.sqrt(distSq);
+    let pushX = 0;
+    let pushZ = 0;
+    
+    if (dist > 0.0001) {
+      // Push out of the wall
+      const overlap = r - dist;
+      pushX = (distX / dist) * overlap;
+      pushZ = (distZ / dist) * overlap;
+    } else {
+      // Zombie is exactly at the closest point, push along the shallowest axis
+      const overlapX = halfW - Math.abs(localX) + r;
+      const overlapZ = halfD - Math.abs(localZ) + r;
+      if (overlapX < overlapZ) {
+        pushX = Math.sign(localX) * overlapX;
+      } else {
+        pushZ = Math.sign(localZ) * overlapZ;
+      }
+    }
+    
+    // Rotate push vector back to world space
+    const cosW = Math.cos(wall.rotationY);
+    const sinW = Math.sin(wall.rotationY);
+    const worldPushX = pushX * cosW - pushZ * sinW;
+    const worldPushZ = pushX * sinW + pushZ * cosW;
+    
+    zombie.position.x += worldPushX;
+    zombie.position.z += worldPushZ;
+    return true;
+  }
+  return false;
+}
+
 class ZombieAI {
   static spawnZombies(room, count) {
     for (let i = 0; i < count; i++) {
@@ -68,6 +123,34 @@ class ZombieAI {
               nearestPlayer.health = 0;
               nearestPlayer.isDead = true;
             }
+          }
+        }
+      }
+
+      // Resolve zombie-wall collisions
+      if (room.walls) {
+        for (const wall of room.walls) {
+          resolveZombieWallCollision(zombie, wall, 0.6); // zombie radius = 0.6
+        }
+      }
+
+      // Resolve zombie-zombie collisions to prevent bunching up
+      for (const [id2, zombie2] of room.zombies.entries()) {
+        if (id !== id2) {
+          const dx = zombie.position.x - zombie2.position.x;
+          const dz = zombie.position.z - zombie2.position.z;
+          const distSq = dx * dx + dz * dz;
+          const minDist = 1.0; // zombie diameter-ish limit
+          if (distSq < minDist * minDist && distSq > 0.0001) {
+            const dist = Math.sqrt(distSq);
+            const overlap = minDist - dist;
+            const pushX = (dx / dist) * overlap * 0.5;
+            const pushZ = (dz / dist) * overlap * 0.5;
+            
+            zombie.position.x += pushX;
+            zombie.position.z += pushZ;
+            zombie2.position.x -= pushX;
+            zombie2.position.z -= pushZ;
           }
         }
       }

@@ -83,6 +83,27 @@ class SocketHandlers {
         if (allReady && room.players.size > 0) {
           room.state = 'PLAYING';
           room.wave = 1;
+          
+          // Generate synchronized walls on the server
+          room.walls = [];
+          for (let i = 0; i < 20; i++) {
+            let wx, wz;
+            do {
+              wx = (Math.random() - 0.5) * 80;
+              wz = (Math.random() - 0.5) * 80;
+            } while (Math.abs(wx) < 10 && Math.abs(wz) < 10); // Keep origin clear
+
+            room.walls.push({
+              x: wx,
+              y: 2,
+              z: wz,
+              rotationY: Math.random() * Math.PI,
+              width: 2,
+              height: 4,
+              depth: 10
+            });
+          }
+
           ZombieAI.spawnZombies(room, 5);
         }
       }
